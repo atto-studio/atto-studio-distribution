@@ -16,6 +16,14 @@ Consumes built desktop artifacts; does not own application code.
 - ARM64 and x86-64 qualification
 - Signing, checksums, SBOM and rollback-safe updates
 
+## Security and correctness requirements
+
+Require signed release manifests, checksums, provenance and rollback protection; keep signing keys outside source control.
+
+## Qualification criteria
+
+Reject tampered artifacts and interrupted updates; qualify installation and removal per platform. Record exact revisions, commands, platform and actual outcomes. Unexecuted checks remain NOT_EXECUTED.
+
 ## First implementation milestone
 
 Package a test artifact and verify checksum and installation receipt.
@@ -39,4 +47,4 @@ Local-first, model-independent, explicit permissions, bounded resources, recover
 
 ## Contributing
 
-Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately.
+Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately. Public visibility is not a license grant. Report suspected vulnerabilities privately to maintainers; a dedicated disclosure channel is pending. Never commit credentials or private source.
