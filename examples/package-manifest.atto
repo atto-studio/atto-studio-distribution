@@ -1,0 +1,30 @@
+// Illustrative sketch for atto-studio-distribution: how a distributable
+// Atto package manifest could look. Design goal, not yet executable.
+
+define pub module distribution as
+
+  define enum Platform as
+    MacOsArm
+    MacOsIntel
+    LinuxX64
+    LinuxArm
+  end
+
+  // A distribution channel entry: where an artifact lives and what
+  // it targets.
+  define class ChannelArtifact as
+    Platform platform: Platform.MacOsArm
+    string url: ""
+    string sha256: ""
+  end
+
+  pub fnc channel_label(Platform platform) -> string ::
+    return match platform over
+      Platform.MacOsArm   -> "darwin-arm64"
+      Platform.MacOsIntel -> "darwin-x64"
+      Platform.LinuxX64   -> "linux-x64"
+      Platform.LinuxArm   -> "linux-arm64"
+    end
+  end
+
+end

@@ -1,0 +1,9 @@
+[package]
+name = "atto-studio-distribution-contract"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "README contract tests for atto-studio-distribution."
+
+[workspace]
+resolver = "2"
