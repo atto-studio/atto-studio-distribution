@@ -4,7 +4,7 @@ Packaging and release engineering for [Atto Studio](https://github.com/atto-stud
 
 ## Status
 
-> Status: local hardened scaffold of signed release manifests, rollback-safe installs and the `atto-dist` CLI. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+> Status: local hardened scaffold of signed release manifests, rollback-safe installs and the `atto-dist` CLI. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 ## Implementation status
 
@@ -38,14 +38,13 @@ cargo test --all-targets --all-features
 | Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
 | Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
 | Tests: `cargo test --all-targets --all-features` | VERIFIED (6 passed, 0 failed) |
-| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
-| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50699875918 passed for revision `4717a542106fa0fb0b251c668e06b63006fd5323`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
 
 ## Known limitations and non-claims
 
-- Only host-platform filesystem flows (macOS arm64) were executed; Linux and Windows installations are NOT_EXECUTED.
+- Filesystem install/rollback flows ran on macOS arm64 locally and on Linux `ubuntu-latest` via CI; Windows installation flows are NOT_EXECUTED.
 - No real release artifacts, code signing/notarization, installers or update server are published or tested.
-- Remote GitHub Actions CI is NOT_EXECUTED.
 
 
 ## Scope and ownership
