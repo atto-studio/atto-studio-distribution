@@ -571,8 +571,13 @@ fn missing_and_unsafe_bundle_artifacts_are_rejected() {
         assert!(status(&root).expect("status").is_none());
     }
 
-    // Missing target in manifest fails before touching the bundle.
-    let other_target = Target::new(Os::Windows, Arch::X86_64);
+    // Missing target in manifest fails before touching the bundle. Pick a
+    // target that differs from the host (on Windows the host *is* Windows).
+    let other_target = if target.os == Os::Windows {
+        Target::new(Os::Linux, Arch::X86_64)
+    } else {
+        Target::new(Os::Windows, Arch::X86_64)
+    };
     assert_eq!(
         install(&root, &bundle.dir, &signed, &key, other_target, 1)
             .expect_err("no target payload")
